@@ -9,7 +9,7 @@ class Bitgit < Formula
   desc "Git workspaces for many concurrent coding agents"
   homepage "https://github.com/gq-guo/bitgit"
   url "https://github.com/gq-guo/bitgit/archive/refs/tags/v0.0.1.tar.gz"
-  sha256 "4cec2ee6b153276a94cf2dbd30330481d005e13a6b899b9d80ce2d4508070c4d"
+  sha256 "4f15d9b26dd64fb02db2d20262043ac5b5b6736ab504393d9108e7258c2cbcc9"
   license "MIT"
   head "https://github.com/gq-guo/bitgit.git", branch: "main"
 
@@ -19,7 +19,7 @@ class Bitgit < Formula
     # The source archive has no .git; this is what `bitgit --version` shows.
     ENV["BITGIT_BUILD_COMMIT"] = "v#{version}" unless build.head?
     system "cargo", "install", *std_cargo_args
-    pkgshare.install "skills", "DESIGN.md", "README.md"
+    pkgshare.install "skills", "README.md", "README.zh-CN.md"
   end
 
   def caveats
@@ -27,8 +27,6 @@ class Bitgit < Formula
       To let Claude Code agents use bitgit, link its skill:
         mkdir -p ~/.claude/skills
         ln -sfn #{opt_pkgshare}/skills/bitgit ~/.claude/skills/bitgit
-
-      "DESIGN §..." in bitgit messages refers to #{opt_pkgshare}/DESIGN.md.
     EOS
   end
 
